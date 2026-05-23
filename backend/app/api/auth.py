@@ -1,11 +1,12 @@
+import os
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel
+from sqlalchemy.orm import Session
 
 from ..models.base import get_db
 from ..models.user import User
 from ..services.auth import hash_password, verify_password, create_token, decode_token
-from sqlalchemy.orm import Session
 
 router = APIRouter()
 security = HTTPBearer(auto_error=False)
@@ -21,6 +22,18 @@ class LoginRequest(BaseModel):
     password: str
 
 
+def _admin_usernames() -> set[str]:
+    raw = os.getenv("ADMIN_USERNAMES", "")
+    return {item.strip() for item in raw.split(",") if item.strip()}
+
+
+def is_admin_user(user: User | None) -> bool:
+    if not user:
+        return False
+    admins = _admin_usernames()
+    return bool(admins and user.username in admins)
+
+
 def get_current_user(
     cred: HTTPAuthorizationCredentials | None = Depends(security),
     db: Session = Depends(get_db),
@@ -30,26 +43,32 @@ def get_current_user(
     username = decode_token(cred.credentials)
     if not username:
         return None
-    user = db.query(User).filter(User.username == username).first()
-    return user
+    return db.query(User).filter(User.username == username).first()
 
 
 def require_user(user: User | None = Depends(get_current_user)) -> User:
     if not user:
-        raise HTTPException(401, "未登录")
+        raise HTTPException(401, "Not authenticated")
+    return user
+
+
+def require_admin(user: User = Depends(require_user)) -> User:
+    if not is_admin_user(user):
+        raise HTTPException(403, "Admin access required")
     return user
 
 
 @router.post("/auth/register")
 def register(req: RegisterRequest, db: Session = Depends(get_db)):
-    if len(req.username) < 2 or len(req.username) > 32:
-        raise HTTPException(400, "用户名 2-32 字符")
+    username = req.username.strip()
+    if len(username) < 2 or len(username) > 32:
+        raise HTTPException(400, "Username must be 2-32 characters")
     if len(req.password) < 6:
-        raise HTTPException(400, "密码至少 6 位")
-    if db.query(User).filter(User.username == req.username).first():
-        raise HTTPException(400, "用户名已存在")
+        raise HTTPException(400, "Password must be at least 6 characters")
+    if db.query(User).filter(User.username == username).first():
+        raise HTTPException(400, "Username already exists")
     try:
-        user = User(username=req.username, password_hash=hash_password(req.password))
+        user = User(username=username, password_hash=hash_password(req.password))
         db.add(user)
         db.commit()
         db.refresh(user)
@@ -62,13 +81,13 @@ def register(req: RegisterRequest, db: Session = Depends(get_db)):
 
 @router.post("/auth/login")
 def login(req: LoginRequest, db: Session = Depends(get_db)):
-    user = db.query(User).filter(User.username == req.username).first()
+    user = db.query(User).filter(User.username == req.username.strip()).first()
     if not user or not verify_password(req.password, user.password_hash):
-        raise HTTPException(401, "用户名或密码错误")
+        raise HTTPException(401, "Invalid username or password")
     token = create_token(user.username)
     return {"token": token, "username": user.username}
 
 
 @router.get("/auth/me")
 def me(user: User = Depends(require_user)):
-    return {"username": user.username}
+    return {"username": user.username, "is_admin": is_admin_user(user)}

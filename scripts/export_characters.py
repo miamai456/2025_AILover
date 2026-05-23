@@ -214,7 +214,32 @@ def enhance_character(char: dict) -> dict:
                 if el in ("火", "水", "风", "雷", "草", "岩", "冰", "无"):
                     char["element"] = el
 
+    if not (char.get("element") or "").strip():
+        for key in ("\u86c7\u4e4b\u4e03\u53d8", "\u5143\u7d20\u5c5e\u6027", "\u795e\u4e4b\u5fc3", "\u53e4\u9f99\u5927\u6743", "\u6708\u4e4b\u8f6e", "\u4e09\u76f8\u6708\u4e34"):
+            value = (stats.get(key) or "").strip()
+            if value in ("\u706b", "\u6c34", "\u98ce", "\u96f7", "\u8349", "\u5ca9", "\u51b0", "\u65e0"):
+                char["element"] = value
+                break
+
+    manual_element = {
+        "\u4e1d\u67ef\u514b": "\u51b0", "\u6e29\u8fea": "\u98ce", "\u949f\u79bb": "\u5ca9", "\u96f7\u7535\u5c06\u519b": "\u96f7", "\u7eb3\u897f\u59b2": "\u8349",
+        "\u90a3\u7ef4\u83b1\u7279": "\u6c34", "\u739b\u8587\u5361": "\u706b", "\u4f0a\u6d85\u8299": "\u96f7", "\u83c8\u4e4c\u739b": "\u8349", "\u83f2\u6797\u65af": "\u96f7", "\u5948\u8299\u5c14": "\u8349",
+    }
+    unknown_element = {"\u5947\u5076", "\u54e5\u4f26\u6bd4\u5a05", "\u5179\u767d"}
+    if not (char.get("element") or "").strip():
+        if char.get("character_id") in manual_element:
+            char["element"] = manual_element[char["character_id"]]
+        elif char.get("character_id") in unknown_element:
+            char["element"] = "\u65e0"
+
+    if char.get("character_id") == "\u6d3e\u8499" and not (char.get("body_type") or "").strip():
+        char["body_type"] = "\u5c11\u5973"
+
     char["searchable_text"] = build_searchable_text(char)
+    if char.get("character_id") == "\u6d3e\u8499" and len(char["searchable_text"]) < 20:
+        char["searchable_text"] += " \u65c5\u884c\u8005\u7684\u4f19\u4f34 \u5e94\u6025\u98df\u54c1 \u63d0\u74e6\u7279\u5411\u5bfc"
+    if char.get("character_id") == "\u5947\u5076" and len(char["searchable_text"]) < 20:
+        char["searchable_text"] += " \u5947\u57df\u4eba\u5076 \u5355\u624b\u5251 \u5c11\u5e74\u5c11\u5973"
     return char
 
 

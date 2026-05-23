@@ -2,7 +2,7 @@
   {
     "character_id": "丝柯克",
     "detail_url": "https://wiki.biligame.com/ys/%E4%B8%9D%E6%9F%AF%E5%85%8B",
-    "element": "",
+    "element": "冰",
     "image_url": "https://patchwiki.biligame.com/images/ys/f/f0/gbjq3bhxswsoicaonopqlbgy5lomh10.png",
     "last_updated": "2026-03-10T13:32:17.941032",
     "name": "丝柯克",
@@ -8948,7 +8948,8 @@
     "birthday_parsed": {},
     "zodiac": "",
     "region": "其他",
-    "searchable_text": "派蒙 派蒙"
+    "searchable_text": "派蒙 派蒙 旅行者的伙伴 应急食品 提瓦特向导",
+    "body_type": "少女"
   },
   {
     "character_id": "旅行者无",
@@ -10114,7 +10115,7 @@
   {
     "character_id": "温迪",
     "detail_url": "https://wiki.biligame.com/ys/%E6%B8%A9%E8%BF%AA",
-    "element": "",
+    "element": "风",
     "image_url": "https://patchwiki.biligame.com/images/ys/e/e7/8b0k0v04mmzivr5iibcdyiswrb2v5z1.png",
     "last_updated": "2026-03-10T13:29:51.500448",
     "name": "温迪",
@@ -10716,7 +10717,7 @@
   {
     "character_id": "钟离",
     "detail_url": "https://wiki.biligame.com/ys/%E9%92%9F%E7%A6%BB",
-    "element": "",
+    "element": "岩",
     "image_url": "https://patchwiki.biligame.com/images/ys/8/81/8393e6kjulrau058jy9qolyv30bfkiz.png",
     "last_updated": "2026-03-10T13:30:00.392384",
     "name": "钟离",
@@ -12604,7 +12605,7 @@
   {
     "character_id": "雷电将军",
     "detail_url": "https://wiki.biligame.com/ys/%E9%9B%B7%E7%94%B5%E5%B0%86%E5%86%9B",
-    "element": "",
+    "element": "雷",
     "image_url": "https://patchwiki.biligame.com/images/ys/f/f9/1tc98q94ddh4ly2he2f4lm4k4as0osx.png",
     "last_updated": "2026-03-10T13:30:24.079068",
     "name": "雷电将军",
@@ -14744,7 +14745,7 @@
   {
     "character_id": "纳西妲",
     "detail_url": "https://wiki.biligame.com/ys/%E7%BA%B3%E8%A5%BF%E5%A6%B2",
-    "element": "",
+    "element": "草",
     "image_url": "https://patchwiki.biligame.com/images/ys/3/30/6mlpdxkvtkncah5h2xe26bsmyhfqpfp.png",
     "last_updated": "2026-03-10T13:31:01.104845",
     "name": "纳西妲",
@@ -15637,7 +15638,7 @@
   {
     "character_id": "那维莱特",
     "detail_url": "https://wiki.biligame.com/ys/%E9%82%A3%E7%BB%B4%E8%8E%B1%E7%89%B9",
-    "element": "",
+    "element": "水",
     "image_url": "https://patchwiki.biligame.com/images/ys/1/12/586c68eu5xrmi7xu3ah7z8nrmlcae62.png",
     "last_updated": "2026-03-10T13:31:28.360573",
     "name": "那维莱特",
@@ -17975,7 +17976,7 @@
   {
     "character_id": "玛薇卡",
     "detail_url": "https://wiki.biligame.com/ys/%E7%8E%9B%E8%96%87%E5%8D%A1",
-    "element": "",
+    "element": "火",
     "image_url": "https://patchwiki.biligame.com/images/ys/4/41/pwvljpmr0uduc3uo2wqzk3fdq2t21d2.png",
     "last_updated": "2026-03-10T13:32:02.718312",
     "name": "玛薇卡",
@@ -18934,7 +18935,7 @@
   {
     "character_id": "伊涅芙",
     "detail_url": "https://wiki.biligame.com/ys/%E4%BC%8A%E6%B6%85%E8%8A%99",
-    "element": "",
+    "element": "雷",
     "image_url": "https://patchwiki.biligame.com/images/ys/0/06/fc5z8bw9xjptxvr1xqhi3fg87d3t4aa.png",
     "last_updated": "2026-03-10T13:32:19.639443",
     "name": "伊涅芙",
@@ -19228,7 +19229,7 @@
   {
     "character_id": "菈乌玛",
     "detail_url": "https://wiki.biligame.com/ys/%E8%8F%88%E4%B9%8C%E7%8E%9B",
-    "element": "",
+    "element": "草",
     "image_url": "https://patchwiki.biligame.com/images/ys/4/4a/8702smxovolmyla40vly22yiz3q28is.png",
     "last_updated": "2026-03-10T13:32:22.970720",
     "name": "菈乌玛",
@@ -19382,7 +19383,7 @@
   {
     "character_id": "菲林斯",
     "detail_url": "https://wiki.biligame.com/ys/%E8%8F%B2%E6%9E%97%E6%96%AF",
-    "element": "",
+    "element": "雷",
     "image_url": "https://patchwiki.biligame.com/images/ys/1/10/faae4rzd4bupiiqtom3vceyz55t9f6g.png",
     "last_updated": "2026-03-10T13:32:24.624374",
     "name": "菲林斯",
@@ -19537,7 +19538,7 @@
   {
     "character_id": "奇偶",
     "detail_url": "https://wiki.biligame.com/ys/%E5%A5%87%E5%81%B6",
-    "element": "",
+    "element": "无",
     "image_url": "https://i0.hdslb.com/bfs/game/c94f11ebc80e85bac4cc5efcfb8354371d217641.png",
     "last_updated": "2026-03-10T13:32:27.079352",
     "name": "奇偶",
@@ -19629,12 +19630,12 @@
     "birthday_parsed": {},
     "zodiac": "",
     "region": "其他",
-    "searchable_text": "奇偶 奇域人偶 奇偶"
+    "searchable_text": "奇偶 奇域人偶 奇偶 奇域人偶 单手剑 少年少女"
   },
   {
     "character_id": "奈芙尔",
     "detail_url": "https://wiki.biligame.com/ys/%E5%A5%88%E8%8A%99%E5%B0%94",
-    "element": "",
+    "element": "草",
     "image_url": "https://patchwiki.biligame.com/images/ys/9/98/7baqf3bv6ihuzszzwf7vxums612zrwj.png",
     "last_updated": "2026-03-10T13:32:28.987424",
     "name": "奈芙尔",
@@ -20072,7 +20073,7 @@
   {
     "character_id": "哥伦比娅",
     "detail_url": "https://wiki.biligame.com/ys/%E5%93%A5%E4%BC%A6%E6%AF%94%E5%A8%85",
-    "element": "",
+    "element": "无",
     "image_url": "https://patchwiki.biligame.com/images/ys/e/ef/caxyhrckw4ns6uc5f3vccr228cx51ag.png",
     "last_updated": "2026-03-10T13:32:34.205781",
     "name": "哥伦比娅",
@@ -20381,7 +20382,7 @@
   {
     "character_id": "兹白",
     "detail_url": "https://wiki.biligame.com/ys/%E5%85%B9%E7%99%BD",
-    "element": "",
+    "element": "无",
     "image_url": "https://patchwiki.biligame.com/images/ys/9/99/heqlmuk3lt4w8s4ukl4uci32e93pxxa.png",
     "last_updated": "2026-03-10T13:32:36.580607",
     "name": "兹白",

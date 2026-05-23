@@ -2,6 +2,8 @@ import os
 import time
 from collections import defaultdict
 
+from app.core.config import IS_PRODUCTION, REDIS_URL
+
 _limit = int(os.getenv("CHAT_RATE_LIMIT", "10"))
 _window = 60
 
@@ -13,16 +15,20 @@ def _get_redis():
     global _redis
     if _redis is not None:
         return _redis
-    url = os.getenv("REDIS_URL")
-    if not url:
+    if not REDIS_URL:
         return None
     try:
         import redis
-        _redis = redis.from_url(url, decode_responses=True)
+        _redis = redis.from_url(REDIS_URL, decode_responses=True)
         _redis.ping()
         return _redis
     except Exception:
         return None
+
+
+def ensure_rate_limit_backend_ready() -> None:
+    if IS_PRODUCTION and not _get_redis():
+        raise RuntimeError("Redis rate-limit backend is required when APP_ENV=production.")
 
 
 def check_rate_limit(key: str) -> bool:
@@ -43,7 +49,8 @@ def check_rate_limit(key: str) -> bool:
             pipe.execute()
             return True
         except Exception:
-            pass
+            if IS_PRODUCTION:
+                return False
     now = time.time()
     cutoff = now - _window
     _fallback[key] = [t for t in _fallback[key] if t > cutoff]

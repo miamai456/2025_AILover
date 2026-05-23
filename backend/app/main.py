@@ -13,15 +13,17 @@ from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 
-from .api import characters, chat, auth
-from .models.base import init_db
+from .api import characters, chat, auth, admin
+from .models.base import ensure_database_ready
+from .services.rate_limit import ensure_rate_limit_backend_ready
 
 app = FastAPI(title="AIlover API", version="0.1.0")
 
 
 @app.on_event("startup")
 def startup():
-    init_db()
+    ensure_database_ready()
+    ensure_rate_limit_backend_ready()
 
 ALLOWED_IMAGE_HOSTS = ("patchwiki.biligame.com", "i0.hdslb.com", "i1.hdslb.com", "i2.hdslb.com")
 
@@ -40,6 +42,7 @@ IMAGES_DIR = DATA_DIR / "images"
 app.include_router(characters.router, prefix="/api", tags=["characters"])
 app.include_router(auth.router, prefix="/api", tags=["auth"])
 app.include_router(chat.router, prefix="/api", tags=["chat"])
+app.include_router(admin.router, prefix="/api", tags=["admin"])
 
 # 本地图片：请求 .png 时若不存在则回退到 .webp（兼容 JSON 里仍是 .png 的情况）
 CACHE_HEADERS = {"Cache-Control": "public, max-age=31536000, immutable"}

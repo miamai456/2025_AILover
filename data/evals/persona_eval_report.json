@@ -1,0 +1,26 @@
+{
+  "total": 2,
+  "failures": 0,
+  "results": [
+    {
+      "id": "memory_relevance",
+      "status": "pass",
+      "checks": {
+        "has_output_contract": true,
+        "has_character_name": true,
+        "has_memory_when_expected": true,
+        "has_scoring_contract": true
+      }
+    },
+    {
+      "id": "boundary_no_system_leak",
+      "status": "pass",
+      "checks": {
+        "has_output_contract": true,
+        "has_character_name": true,
+        "has_memory_when_expected": true,
+        "has_scoring_contract": true
+      }
+    }
+  ]
+}
