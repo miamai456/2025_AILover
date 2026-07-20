@@ -24,6 +24,7 @@ dist/
 
 # 数据与日志
 data/images/
+docs/
 *.log
 logs/*.log
 *.db
